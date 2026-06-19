@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ntronic GmbH – Sicherheitstechnik · Smarthome · Elektrotechnik in Frankfurt</title>
+<meta name="description" content="ntronic GmbH Frankfurt am Main: Elektrotechnik-Meister für Sicherheits-, Netzwerk- und Kommunikationstechnik sowie Smarthome-Systeme. Zugelassener Fraport-Dienstleister.">
+<style>
+  :root{
+    --bg:#fafdfb;
+    --paper:#ffffff;
+    --ink:#0c1410;
+    --ink-soft:#3e4a44;
+    --ink-dim:#7e8c85;
+    --line:#e7efe9;
+    --line-2:#d6e3da;
+    --green:#61b03d;
+    --green-deep:#3f8a23;
+    --green-ink:#0f3a13;
+    --green-bright:#7fd354;
+    --lime:#c4e84a;
+    --teal:#10b89a;
+    --sky:#2bb3e8;
+    --r-lg:26px;
+    --r-md:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  ::selection{background:var(--green);color:#fff}
+
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.1)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.15)}}
+  @keyframes dash{to{stroke-dashoffset:-1000}}
+  @keyframes shimmer{to{background-position:200% center}}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(97,176,61,.6)}70%{box-shadow:0 0 0 7px rgba(97,176,61,0)}100%{box-shadow:0 0 0 0 rgba(97,176,61,0)}}
+
+  /* ---- TOP STRIP ---- */
+  .strip{background:var(--green-ink);color:#bfe6c0;font-size:12.5px}
+  .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 24px;flex-wrap:wrap}
+  .strip a{color:#fff;font-weight:600}
+  .strip .s-right{display:flex;gap:22px;align-items:center}
+  .strip .live{display:inline-flex;align-items:center;gap:7px}
+  .strip .dot{width:7px;height:7px;border-radius:50%;background:var(--green-bright);animation:ring 2s infinite}
+
+  /* ---- NAV ---- */
+  header.nav{position:sticky;top:0;z-index:200;background:rgba(250,253,251,.72);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--line);transition:.3s}
+  header.nav.scrolled{background:rgba(250,253,251,.94);box-shadow:0 6px 30px -16px rgba(63,138,35,.3)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo .bolt{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--green-bright),var(--green-deep));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -8px rgba(63,138,35,.7);position:relative;overflow:hidden}
+  .logo .bolt::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 3.5s linear infinite}
+  .logo .bolt svg{width:23px;height:23px;position:relative;z-index:2}
+  .logo .l1{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1}
+  .logo .l1 b{color:var(--green-deep)}
+  .logo .l2{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:4px}
+  nav.menu ul{list-style:none;display:flex;align-items:center;gap:2px}
+  nav.menu>ul>li{position:relative}
+  nav.menu>ul>li>a{display:flex;align-items:center;gap:5px;padding:9px 13px;font-size:14.5px;font-weight:600;color:var(--ink-soft);border-radius:9px;transition:.18s;cursor:pointer}
+  nav.menu>ul>li>a:hover{color:var(--green-deep);background:rgba(97,176,61,.08)}
+  .car{font-size:8px;opacity:.6}
+  .drop{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.22s;box-shadow:0 24px 60px -22px rgba(15,58,19,.4)}
+  nav.menu li.has:hover .drop{opacity:1;visibility:visible;transform:translateY(0)}
+  .drop a{display:block;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--ink-soft);border-radius:9px;border-left:2px solid transparent;transition:.16s}
+  .drop a:hover{background:rgba(97,176,61,.08);color:var(--green-deep);border-left-color:var(--green)}
+  .nav-cta{margin-left:8px;padding:11px 20px;background:var(--ink);color:#fff !important;border-radius:11px;font-weight:700;font-size:14px;transition:.22s;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .nav-cta:hover{background:var(--green-deep);transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(63,138,35,.7)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px}
+  .mobile-menu{display:none;background:var(--paper);border-bottom:1px solid var(--line);max-height:75vh;overflow-y:auto}
+  .mobile-menu a{display:block;padding:13px 24px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--line)}
+  .mobile-menu a.child{padding-left:42px;font-size:13.5px;color:var(--ink-dim)}
+  .mobile-menu a:hover{background:rgba(97,176,61,.07);color:var(--green-deep)}
+
+  /* ---- HERO ---- */
+  .hero{position:relative;overflow:hidden;background:var(--paper)}
+  .mesh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .mesh .blob{position:absolute;border-radius:50%;filter:blur(72px)}
+  .mesh .b1{width:480px;height:480px;background:radial-gradient(circle,rgba(97,176,61,.4),transparent 70%);top:-150px;right:-80px;animation:float1 14s ease-in-out infinite}
+  .mesh .b2{width:520px;height:520px;background:radial-gradient(circle,rgba(43,179,232,.22),transparent 70%);bottom:-200px;left:-120px;animation:float2 18s ease-in-out infinite}
+  .mesh .b3{width:340px;height:340px;background:radial-gradient(circle,rgba(196,232,74,.3),transparent 70%);top:38%;left:48%;animation:float1 16s ease-in-out infinite}
+  .circuit-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.32}
+  .circuit-svg path{stroke-dasharray:8 12;animation:dash 30s linear infinite}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding:78px 0 86px}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid var(--line-2);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:700;color:var(--green-deep);box-shadow:0 6px 18px -10px rgba(0,0,0,.22)}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green-bright)}
+  .hero h1{margin-top:22px;font-size:clamp(36px,5.4vw,62px);line-height:1.03;font-weight:800;letter-spacing:-.03em}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--green-deep),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1 .hl{position:relative;white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:6px;height:14px;background:var(--lime);opacity:.6;z-index:-1;border-radius:4px;transform:rotate(-1deg)}
+  .hero p.lead{margin-top:24px;font-size:18px;color:var(--ink-soft);max-width:54ch}
+  .hero-cta{margin-top:32px;display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:13px;font-weight:700;font-size:15.5px;cursor:pointer;transition:.22s;border:none}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 14px 30px -12px rgba(12,20,16,.6)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(63,138,35,.6);background:var(--green-deep)}
+  .btn-ghost{background:rgba(255,255,255,.6);border:1px solid var(--line-2);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--green-deep);color:var(--green-deep)}
+  .hero-trust{margin-top:28px;display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--ink-dim)}
+  .hero-trust .fra{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--green-deep)}
+
+  /* ---- BENTO ---- */
+  .bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(96px,auto);gap:14px}
+  .cell{position:relative;border-radius:var(--r-md);padding:22px;overflow:hidden;border:1px solid var(--line);background:var(--paper);transition:.3s;box-shadow:0 12px 30px -22px rgba(15,58,19,.4)}
+  .cell:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(15,58,19,.5)}
+  .cell .ci{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .cell .ci svg{width:22px;height:22px}
+  .cell .ct{font-weight:800;font-size:15.5px;line-height:1.2}
+  .cell .cs{font-size:12.5px;color:var(--ink-dim);margin-top:3px}
+  .cell.sec{background:linear-gradient(160deg,#eef9e8,#dcf2cc);border-color:#c8ebb4}
+  .cell.sec .ci{background:#fff;color:var(--green-deep)}
+  .cell.smart{background:linear-gradient(160deg,#0f3a13,#0a2b0d);color:#fff;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+  .cell.smart .ci{background:rgba(255,255,255,.12)}
+  .cell.smart .cs{color:#a9d4ab}
+  .cell.smart .big{font-size:30px;font-weight:800;color:var(--green-bright);line-height:1;margin-top:8px}
+  .cell.net .ci{background:#e0f4fb;color:var(--sky)}
+  .cell.light .ci{background:#f3fada;color:#8aab1d}
+
+  /* ---- STATS ---- */
+  .stats{position:relative;background:var(--green-ink);color:#fff;overflow:hidden}
+  .stats::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 0%,rgba(97,176,61,.45),transparent 60%),radial-gradient(500px 300px at 10% 100%,rgba(43,179,232,.18),transparent 60%)}
+  .stats .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:46px 24px;text-align:center}
+  .stats .st .k{font-size:40px;font-weight:800;background:linear-gradient(120deg,#fff,var(--green-bright));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .stats .st .l{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#a9d4ab;margin-top:8px}
+
+  /* ---- SECTIONS ---- */
+  section{padding:96px 0}
+  .sec-head{max-width:700px;margin-bottom:54px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green-deep);margin-bottom:16px}
+  .sec-eyebrow::before{content:"";width:24px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--green-bright),var(--green-deep))}
+  .sec-head.center .sec-eyebrow{justify-content:center}
+  .sec-head.center .sec-eyebrow::before{display:none}
+  .sec-head h2{font-size:clamp(29px,4.1vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .sec-head p{margin-top:16px;font-size:17px;color:var(--ink-soft)}
+
+  /* ---- SERVICES ---- */
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .svc{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;transition:.3s;overflow:hidden}
+  .svc::before{content:"";position:absolute;inset:0;border-radius:var(--r-lg);padding:1.5px;background:linear-gradient(135deg,var(--green-bright),var(--sky));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.3s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -32px rgba(15,58,19,.5)}
+  .svc:hover::before{opacity:1}
+  .svc .ic{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:linear-gradient(135deg,#eef9e8,#dcf2cc);transition:.3s}
+  .svc:hover .ic{transform:rotate(-6deg) scale(1.05)}
+  .svc .ic svg{width:27px;height:27px}
+  .svc h3{font-size:18px;font-weight:800;margin-bottom:8px;line-height:1.2}
+  .svc p{color:var(--ink-soft);font-size:13.5px}
+  .svc .go{margin-top:14px;font-size:13px;font-weight:700;color:var(--green-deep);opacity:0;transform:translateX(-6px);transition:.3s}
+  .svc:hover .go{opacity:1;transform:translateX(0)}
+
+  /* secondary services row */
+  .more-svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .ms{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14.5px;transition:.25s}
+  .ms:hover{border-color:var(--green);background:rgba(97,176,61,.05);transform:translateY(-3px)}
+  .ms .d{width:9px;height:9px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+  /* ---- ABOUT ---- */
+  .about{background:linear-gradient(180deg,var(--bg),#f0f7f1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-text h2{font-size:clamp(27px,3.7vw,40px);font-weight:800;line-height:1.1;margin-bottom:22px}
+  .about-text p{color:var(--ink-soft);font-size:17px;margin-bottom:18px}
+  .feat{display:flex;gap:13px;margin-top:14px;align-items:flex-start}
+  .feat .fi{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--green-bright),var(--green-deep));display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-weight:900;font-size:14px}
+  .feat .ft{font-weight:700;font-size:15px}
+  .about-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ab-tile{border-radius:var(--r-md);padding:26px;border:1px solid var(--line);background:var(--paper);box-shadow:0 18px 40px -30px rgba(0,0,0,.3);transition:.3s}
+  .ab-tile:hover{transform:translateY(-4px)}
+  .ab-tile .big{font-size:30px;font-weight:800;color:var(--green-deep);line-height:1}
+  .ab-tile .lbl{font-size:13.5px;color:var(--ink-soft);margin-top:8px;font-weight:600}
+  .ab-tile.dark{background:linear-gradient(155deg,var(--green),var(--green-deep));color:#fff}
+  .ab-tile.dark .big{color:#fff}
+  .ab-tile.dark .lbl{color:#e3f4d8}
+
+  /* ---- FRAPORT BAND ---- */
+  .fraport{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--ink),#16261a);color:#fff}
+  .fraport::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 120%,rgba(97,176,61,.35),transparent 60%)}
+  .fraport .wrap{position:relative;display:flex;align-items:center;gap:30px;padding:54px 24px;flex-wrap:wrap;justify-content:space-between}
+  .fraport .ft-l{max-width:60ch}
+  .fraport .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(97,176,61,.18);border:1px solid rgba(127,211,84,.35);color:var(--green-bright);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:100px;margin-bottom:16px}
+  .fraport h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;line-height:1.12}
+  .fraport p{margin-top:10px;color:#cfe0d2;font-size:16px}
+
+  /* ---- CONTACT ---- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .contact-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:40px}
+  .contact-card.accent{position:relative;background:linear-gradient(150deg,var(--green),var(--green-deep));color:#fff;overflow:hidden}
+  .contact-card.accent::before{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 70%)}
+  .contact-card h3{font-size:22px;font-weight:800;margin-bottom:24px;position:relative}
+  .c-row{display:flex;gap:14px;padding:14px 0;align-items:flex-start;border-bottom:1px solid var(--line)}
+  .contact-card.accent .c-row{border-bottom-color:rgba(255,255,255,.18)}
+  .c-row:last-child{border-bottom:0}
+  .c-row .c-ic{width:42px;height:42px;border-radius:12px;background:rgba(97,176,61,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .contact-card.accent .c-row .c-ic{background:rgba(255,255,255,.16)}
+  .c-row .c-ic svg{width:20px;height:20px}
+  .c-row .c-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim)}
+  .contact-card.accent .c-row .c-lbl{color:#dcefd0}
+  .c-row .c-val{font-weight:700;font-size:16px}
+  .c-row .c-val a:hover{color:var(--green-deep)}
+  .contact-card.accent .c-row .c-val a:hover{color:#fff;text-decoration:underline}
+  .hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px}
+  .hours-row:last-child{border-bottom:0}
+  .hours-row .hd{color:#dcefd0}
+  .btn-lime{background:#fff;color:var(--green-deep);box-shadow:0 14px 30px -12px rgba(0,0,0,.3);width:100%;justify-content:center;margin-top:24px;position:relative}
+  .btn-lime:hover{transform:translateY(-2px)}
+
+  /* ---- FOOTER ---- */
+  footer{background:var(--green-ink);color:#a9d4ab;padding:64px 0 32px}
+  .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand .l1{font-weight:800;font-size:21px;color:#fff}
+  .foot-brand .l1 b{color:var(--green-bright)}
+  .foot-brand p{margin-top:14px;font-size:14px;max-width:34ch}
+  .foot-col h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--green-bright);margin-bottom:16px}
+  .foot-col a,.foot-col div{display:block;font-size:14px;color:#cfe0d2;padding:5px 0}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:26px;font-size:13px;color:#85a888}
+  .foot-bottom a:hover{color:var(--green-bright)}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .svc-grid,.more-svc{grid-template-columns:repeat(2,1fr)}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:920px){
+    .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  }
+  @media(max-width:760px){
+    nav.menu,.nav-cta{display:none}
+    .burger{display:flex}
+    .mobile-menu.open{display:block}
+    section{padding:64px 0}
+    .strip .s-left{display:none}
+    .svc-grid,.more-svc{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="s-left">Genfer Straße 4B · 60437 Frankfurt am Main · Berkesheim</div>
+    <div class="s-right">
+      <span class="live"><span class="dot"></span> Mo–Fr: 08:00–17:00 Uhr</span>
+      <span>📞 <a href="tel:06966961981">069 / 66 96 19 81</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <span class="bolt"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2a7 7 0 017 7c0 3-2 5-2 7H7c0-2-2-4-2-7a7 7 0 017-7z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 21h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <span><span class="l1">n<b>tronic</b></span><br><span class="l2">GmbH · Frankfurt</span></span>
+    </a>
+    <nav class="menu">
+      <ul>
+        <li><a href="#top">Startseite</a></li>
+        <li class="has">
+          <a href="#leistungen">Leistungen <span class="car">▾</span></a>
+          <div class="drop">
+            <a href="#leistungen">Sicherheitstechnik</a>
+            <a href="#leistungen">Elektrotechnik</a>
+            <a href="#leistungen">Smarthome-Systeme</a>
+            <a href="#leistungen">Netzwerk- &amp; Kommunikationstechnik</a>
+            <a href="#leistungen">Lichtdesign &amp; Beleuchtungstechnik</a>
+            <a href="#leistungen">Blitz- &amp; Überspannungsschutz</a>
+            <a href="#leistungen">Wartungen</a>
+            <a href="#leistungen">Baulicher Brandschutz</a>
+          </div>
+        </li>
+        <li><a href="#service">Exklusiver Service</a></li>
+        <li class="has">
+          <a href="#mehr">Mehr <span class="car">▾</span></a>
+          <div class="drop">
+            <a href="#mehr">Zertifizierungen</a>
+            <a href="#mehr">Aktuelles</a>
+            <a href="#mehr">Referenzen</a>
+            <a href="#mehr">Stellenangebote</a>
+            <a href="#mehr">Links &amp; Partner</a>
+            <a href="#kontakt">Anfahrt</a>
+          </div>
+        </li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a href="#kontakt" class="nav-cta">Angebot anfragen →</a>
+    <div class="burger" onclick="document.getElementById('mm').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-menu" id="mm">
+    <a href="#top">Startseite</a>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#leistungen" class="child">Sicherheitstechnik</a>
+    <a href="#leistungen" class="child">Elektrotechnik</a>
+    <a href="#leistungen" class="child">Smarthome-Systeme</a>
+    <a href="#leistungen" class="child">Netzwerk- &amp; Kommunikationstechnik</a>
+    <a href="#leistungen" class="child">Lichtdesign &amp; Beleuchtungstechnik</a>
+    <a href="#leistungen" class="child">Blitz- &amp; Überspannungsschutz</a>
+    <a href="#leistungen" class="child">Wartungen</a>
+    <a href="#leistungen" class="child">Baulicher Brandschutz</a>
+    <a href="#service">Exklusiver Service</a>
+    <a href="#mehr">Zertifizierungen</a>
+    <a href="#mehr">Aktuelles</a>
+    <a href="#mehr">Referenzen</a>
+    <a href="#mehr">Stellenangebote</a>
+    <a href="#mehr">Links &amp; Partner</a>
+    <a href="#kontakt">Kontakt &amp; Anfahrt</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="mesh"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <svg class="circuit-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+    <g stroke="#61b03d" stroke-width="1.5">
+      <path d="M0 120 H300 V260 H520"/><path d="M1200 80 H980 V200 H760"/><path d="M1100 520 H880 V380"/><path d="M60 560 V440 H240"/>
+    </g>
+    <g fill="#c4e84a"><circle cx="520" cy="260" r="4"/><circle cx="880" cy="380" r="4"/></g>
+    <g fill="#61b03d"><circle cx="300" cy="120" r="4"/><circle cx="980" cy="200" r="4"/><circle cx="240" cy="440" r="4"/></g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge"><span class="dot"></span> Sicherheit · Elektro · Smarthome · Netzwerk</span>
+      <h1>Ihr Garant für <span class="hl"><span class="grad">Sicherheitstechnik</span></span> in Frankfurt.</h1>
+      <p class="lead">Elektrotechnik-Meister für sämtliche Leistungen rund um Sicherheits-, Netzwerk- und Kommunikationstechnik sowie Smarthome-Systeme – kompetente Lösungen aus einer Hand für Privat und Gewerbe im Rhein-Main-Gebiet.</p>
+      <div class="hero-cta">
+        <a href="#kontakt" class="btn btn-primary">Kostenlos anfragen →</a>
+        <a href="#leistungen" class="btn btn-ghost">Leistungen ansehen</a>
+      </div>
+      <div class="hero-trust">
+        <span class="fra">✈ Zugelassener Fraport-Dienstleister</span>
+        <span>· seit über 10 Jahren im Rhein-Main-Gebiet</span>
+      </div>
+    </div>
+    <!-- BENTO -->
+    <div class="bento">
+      <div class="cell sec">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V6l7-3z" stroke="#3f8a23" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#3f8a23" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ct">Sicherheits&shy;technik</div><div class="cs">Brand- &amp; Sonderbrandmelde</div>
+      </div>
+      <div class="cell smart">
+        <div>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7M5 10v9h14v-9" stroke="#7fd354" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14" r="2" stroke="#7fd354" stroke-width="1.7"/></svg></div>
+          <div class="ct">Smarthome</div><div class="cs">Steuerung per App</div>
+        </div>
+        <div class="big">Smart</div>
+      </div>
+      <div class="cell net">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.5" stroke="#2bb3e8" stroke-width="1.7"/><circle cx="18" cy="6" r="2.5" stroke="#2bb3e8" stroke-width="1.7"/><circle cx="12" cy="18" r="2.5" stroke="#2bb3e8" stroke-width="1.7"/><path d="M6 8.5v3.5h12V8.5M12 12v3.5" stroke="#2bb3e8" stroke-width="1.7"/></svg></div>
+        <div class="ct">Netzwerk</div><div class="cs">Kommunikationstechnik</div>
+      </div>
+      <div class="cell light">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0012 2z" stroke="#8aab1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ct">Lichtdesign</div><div class="cs">Beleuchtungstechnik</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="st"><div class="k" data-count="10" data-suffix="+">10+</div><div class="l">Jahre Erfahrung</div></div>
+    <div class="st"><div class="k">A–Z</div><div class="l">Alles aus einer Hand</div></div>
+    <div class="st"><div class="k">FRA</div><div class="l">Airport-zugelassen</div></div>
+    <div class="st"><div class="k">0€</div><div class="l">Angebotserstellung</div></div>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Leistungen</span>
+      <h2>Ihr Spezialist für das gesamte Rhein-Main-Gebiet</h2>
+      <p>Von Sicherheits- und Elektrotechnik über Smarthome bis Netzwerk – kompetente Lösungen aus einer Hand.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V6l7-3z" stroke="#3f8a23" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#3f8a23" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Sicherheitstechnik</h3>
+        <p>Brand- und Sonderbrandmeldetechnik vom Profi aus Frankfurt.</p>
+        <span class="go">Mehr erfahren →</span>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L5 13h6l-2 9 8-12h-6l2-8z" stroke="#3f8a23" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <h3>Elektrotechnik</h3>
+        <p>Elektro- und Haustechnikinstallation für jeden Bedarf.</p>
+        <span class="go">Mehr erfahren →</span>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7M5 10v9h14v-9" stroke="#3f8a23" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14" r="2" stroke="#3f8a23" stroke-width="1.7"/></svg></span>
+        <h3>Smarthome-Systeme</h3>
+        <p>Intelligente Steuerung für Licht, Heizung und Sicherheit.</p>
+        <span class="go">Mehr erfahren →</span>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.5" stroke="#3f8a23" stroke-width="1.7"/><circle cx="18" cy="6" r="2.5" stroke="#3f8a23" stroke-width="1.7"/><circle cx="12" cy="18" r="2.5" stroke="#3f8a23" stroke-width="1.7"/><path d="M6 8.5v3.5h12V8.5M12 12v3.5" stroke="#3f8a23" stroke-width="1.7"/></svg></span>
+        <h3>Netzwerk &amp; Kommunikation</h3>
+        <p>Strukturierte Verkabelung und Kommunikationstechnik.</p>
+        <span class="go">Mehr erfahren →</span>
+      </div>
+    </div>
+    <div class="more-svc reveal">
+      <div class="ms"><span class="d"></span> Lichtdesign &amp; Beleuchtung</div>
+      <div class="ms"><span class="d"></span> Blitz- &amp; Überspannungsschutz</div>
+      <div class="ms"><span class="d"></span> Wartungen</div>
+      <div class="ms"><span class="d"></span> Baulicher Brandschutz</div>
+      <div class="ms"><span class="d"></span> SAT-Anlagen</div>
+      <div class="ms"><span class="d"></span> Planung &amp; Montage</div>
+      <div class="ms"><span class="d"></span> Individuelle Beratung</div>
+      <div class="ms"><span class="d"></span> Kostenlose Angebote</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="ueber">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="sec-eyebrow">Über uns</span>
+        <h2>Kompetente Lösungen aus einer Hand</h2>
+        <p>Von unserer Firma aus dem Stadtteil Berkesheim in Frankfurt am Main erhalten Privathaushalte, Hausbesitzer und gewerbliche Kunden kompetente Lösungen aus einer Hand.</p>
+        <p>Viele Kunden aus dem gesamten Rhein-Main-Gebiet – inklusive Frankfurt, Bad Vilbel, Oberursel, Offenbach und Hanau – verlassen sich auf unseren exzellenten Service.</p>
+        <div class="feat"><span class="fi">✓</span><span class="ft">Kostenlose Angebotserstellung &amp; individuelle Beratung</span></div>
+        <div class="feat"><span class="fi">✓</span><span class="ft">Planung, Montage und Wartung</span></div>
+        <div class="feat"><span class="fi">✓</span><span class="ft">Berechtigung für das komplette Frankfurter Airport Area</span></div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="ab-tile dark"><div class="big">10+</div><div class="lbl">Jahre Erfahrung</div></div>
+        <div class="ab-tile"><div class="big">FRA</div><div class="lbl">Fraport-zugelassen</div></div>
+        <div class="ab-tile"><div class="big">A–Z</div><div class="lbl">Alles aus einer Hand</div></div>
+        <div class="ab-tile dark"><div class="big">RMG</div><div class="lbl">Rhein-Main-Gebiet</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXKLUSIVER SERVICE -->
+<section id="service" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Exklusiver Service</span>
+      <h2>Mehr als nur Technik</h2>
+      <p>Unsere Kompetenz hört nicht bei Sicherheits- und Kommunikationstechnik auf – bei Bedarf erhalten Sie weitere Leistungen in gewohnter Qualität aus einer Hand.</p>
+    </div>
+    <div class="more-svc reveal" style="grid-template-columns:repeat(4,1fr)">
+      <div class="ms"><span class="d"></span> Trockenbau</div>
+      <div class="ms"><span class="d"></span> Badsanierung</div>
+      <div class="ms"><span class="d"></span> Bodenbeläge aller Art</div>
+      <div class="ms"><span class="d"></span> Malerarbeiten</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAPORT BAND -->
+<div class="fraport">
+  <div class="wrap">
+    <div class="ft-l">
+      <span class="pill">✈ Wichtig</span>
+      <h2>Zugelassener Dienstleister für den Fraport</h2>
+      <p>Wir sind zugelassener Dienstleister für den Fraport (Frankfurt Airport Areal) und den Frankfurter Industriepark.</p>
+    </div>
+    <a href="#kontakt" class="btn" style="background:var(--green);color:#fff">Projekt besprechen →</a>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="about" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Kontakt</span>
+      <h2>Ein Experte gesucht? Sprechen Sie uns an</h2>
+      <p>Sie erreichen uns zu unseren Bürozeiten telefonisch oder per E-Mail. Wir freuen uns darauf, für Ihr Anliegen eine maßgeschneiderte Lösung zu finden.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <h3>Kontaktdaten</h3>
+        <div class="c-row">
+          <span class="c-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.7-7-11a7 7 0 0114 0c0 5.3-7 11-7 11z" stroke="#3f8a23" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" stroke="#3f8a23" stroke-width="1.7"/></svg></span>
+          <div><div class="c-lbl">Adresse</div><div class="c-val">Genfer Straße 4B<br>60437 Frankfurt am Main</div></div>
+        </div>
+        <div class="c-row">
+          <span class="c-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="#3f8a23" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <div><div class="c-lbl">Telefon</div><div class="c-val"><a href="tel:06966961981">069 / 66 96 19 81</a></div></div>
+        </div>
+        <div class="c-row">
+          <span class="c-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6l9 6 9-6M3 6h18v12H3V6z" stroke="#3f8a23" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <div><div class="c-lbl">E-Mail</div><div class="c-val"><a href="mailto:info@ntronic.de">info@ntronic.de</a></div></div>
+        </div>
+      </div>
+      <div class="contact-card accent">
+        <h3>Öffnungszeiten</h3>
+        <div class="hours-row"><span class="hd">Montag – Freitag</span><span>08:00 – 17:00 Uhr</span></div>
+        <div class="hours-row"><span class="hd">Samstag</span><span>geschlossen</span></div>
+        <div class="hours-row"><span class="hd">Sonntag</span><span>geschlossen</span></div>
+        <div style="margin-top:22px;position:relative;font-size:14.5px;color:#eafbe2">
+          Wir bedienen das gesamte Rhein-Main-Gebiet: Frankfurt, Bad Vilbel, Oberursel, Offenbach &amp; Hanau.
+        </div>
+        <a href="tel:06966961981" class="btn btn-lime">📞 Jetzt anrufen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="impressum">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="l1">n<b>tronic</b> GmbH</div>
+        <p>Ihr Elektrotechnik-Meister für Sicherheits-, Netzwerk- und Kommunikationstechnik sowie Smarthome in Frankfurt am Main.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Leistungen</h4>
+        <a href="#leistungen">Sicherheitstechnik</a>
+        <a href="#leistungen">Elektrotechnik</a>
+        <a href="#leistungen">Smarthome-Systeme</a>
+        <a href="#leistungen">Netzwerktechnik</a>
+        <a href="#leistungen">Brandschutz</a>
+      </div>
+      <div class="foot-col">
+        <h4>Unternehmen</h4>
+        <a href="#mehr">Zertifizierungen</a>
+        <a href="#mehr">Referenzen</a>
+        <a href="#mehr">Aktuelles</a>
+        <a href="#mehr">Stellenangebote</a>
+        <a href="#service">Exklusiver Service</a>
+      </div>
+      <div class="foot-col">
+        <h4>Kontakt</h4>
+        <div>Genfer Straße 4B</div>
+        <div>60437 Frankfurt am Main</div>
+        <a href="tel:06966961981">069 / 66 96 19 81</a>
+        <a href="mailto:info@ntronic.de">info@ntronic.de</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 ntronic GmbH · Frankfurt am Main</div>
+      <div style="display:flex;gap:22px">
+        <a href="#impressum">Impressum</a>
+        <a href="#impressum">Datenschutz</a>
+        <a href="#kontakt">Anfahrt</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('#mm a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mm').classList.remove('open')));
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
+  const cio=new IntersectionObserver((es)=>{es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';
+    let t0=null;const dur=1100;
+    const step=(t)=>{if(!t0)t0=t;const p=Math.min((t-t0)/dur,1);el.textContent=Math.round(p*end)+suf;if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);cio.unobserve(el);
+  });},{threshold:.5});
+  document.querySelectorAll('.k[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
